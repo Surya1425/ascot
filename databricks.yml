@@ -1,0 +1,133 @@
+bundle:
+  name: ascot-data-platform
+
+include:
+  - resources/*.yml
+
+variables:
+
+  catalog:
+    description: "Unity Catalog catalog for the target environment"
+    default: "edldev"
+
+  schema:
+    description: "ASCOT Bronze schema"
+    default: "ascot_bronze_raw"
+
+  control_table:
+    description: "Metadata-driven ingestion control table"
+    default: "edldev.ascot_bronze_raw.ingestion_control"
+
+  audit_table:
+    description: "Ingestion execution audit table"
+    default: "edldev.ascot_bronze_raw.ingestion_audit"
+
+  landing_root:
+    description: "Unity Catalog Volume root containing source landing folders"
+    default: "/Volumes/edldev/ascot_bronze_raw/landing/raw/"
+
+  checkpoint_root:
+    description: "Unity Catalog Volume root for Auto Loader checkpoints"
+    default: "/Volumes/edldev/ascot_bronze_raw/landing/checkpoints/"
+
+  schema_root:
+    description: "Unity Catalog Volume root for Auto Loader schemas"
+    default: "/Volumes/edldev/ascot_bronze_raw/landing/schema/"
+
+  service_principal_name:
+    description: "Service principal used as the job run identity"
+    default: ""
+
+  schedule_pause_status:
+    description: "Schedule state for the incremental ingestion job"
+    default: "UNPAUSED"
+
+  spark_version:
+    description: "Approved Databricks Runtime"
+    default: "17.3.x-scala2.13"
+
+  node_type_id:
+    description: "Approved worker node type"
+    default: "<YOUR-APPROVED-NODE-TYPE>"
+
+  driver_node_type_id:
+    description: "Approved driver node type"
+    default: "<YOUR-APPROVED-DRIVER-NODE-TYPE>"
+
+
+targets:
+
+  dev:
+
+    mode: development
+    default: true
+
+    workspace:
+      host: "https://<DEV-DATABRICKS-WORKSPACE-URL>"
+
+    variables:
+      catalog: "edldev"
+      schema: "ascot_bronze_raw"
+      control_table: "edldev.ascot_bronze_raw.ingestion_control"
+      audit_table: "edldev.ascot_bronze_raw.ingestion_audit"
+
+      landing_root: "/Volumes/edldev/ascot_bronze_raw/landing/raw/"
+      checkpoint_root: "/Volumes/edldev/ascot_bronze_raw/landing/checkpoints/"
+      schema_root: "/Volumes/edldev/ascot_bronze_raw/landing/schema/"
+
+      service_principal_name: "<DEV-SERVICE-PRINCIPAL-APPLICATION-ID>"
+      schedule_pause_status: "UNPAUSED"
+
+      spark_version: "17.3.x-scala2.13"
+      node_type_id: "<YOUR-DEV-WORKER-NODE-TYPE>"
+      driver_node_type_id: "<YOUR-DEV-DRIVER-NODE-TYPE>"
+
+
+  uat:
+
+    mode: production
+
+    workspace:
+      host: "https://<UAT-DATABRICKS-WORKSPACE-URL>"
+
+    variables:
+      catalog: "edluat"
+      schema: "ascot_bronze_raw"
+      control_table: "edluat.ascot_bronze_raw.ingestion_control"
+      audit_table: "edluat.ascot_bronze_raw.ingestion_audit"
+
+      landing_root: "/Volumes/edluat/ascot_bronze_raw/landing/raw/"
+      checkpoint_root: "/Volumes/edluat/ascot_bronze_raw/landing/checkpoints/"
+      schema_root: "/Volumes/edluat/ascot_bronze_raw/landing/schema/"
+
+      service_principal_name: "<UAT-SERVICE-PRINCIPAL-APPLICATION-ID>"
+      schedule_pause_status: "UNPAUSED"
+
+      spark_version: "17.3.x-scala2.13"
+      node_type_id: "<YOUR-UAT-WORKER-NODE-TYPE>"
+      driver_node_type_id: "<YOUR-UAT-DRIVER-NODE-TYPE>"
+
+
+  prod:
+
+    mode: production
+
+    workspace:
+      host: "https://<PROD-DATABRICKS-WORKSPACE-URL>"
+
+    variables:
+      catalog: "edlprod"
+      schema: "ascot_bronze_raw"
+      control_table: "edlprod.ascot_bronze_raw.ingestion_control"
+      audit_table: "edlprod.ascot_bronze_raw.ingestion_audit"
+
+      landing_root: "/Volumes/edlprod/ascot_bronze_raw/landing/raw/"
+      checkpoint_root: "/Volumes/edlprod/ascot_bronze_raw/landing/checkpoints/"
+      schema_root: "/Volumes/edlprod/ascot_bronze_raw/landing/schema/"
+
+      service_principal_name: "<PROD-SERVICE-PRINCIPAL-APPLICATION-ID>"
+      schedule_pause_status: "UNPAUSED"
+
+      spark_version: "17.3.x-scala2.13"
+      node_type_id: "<YOUR-PROD-WORKER-NODE-TYPE>"
+      driver_node_type_id: "<YOUR-PROD-DRIVER-NODE-TYPE>"

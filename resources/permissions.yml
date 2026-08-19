@@ -1,0 +1,44 @@
+resources:
+
+  jobs:
+
+    ascot_metadata_bootstrap:
+
+      permissions:
+
+        - level: CAN_VIEW
+          group_name: data-engineers
+
+        - level: CAN_MANAGE_RUN
+          group_name: data-operations
+
+        - level: CAN_MANAGE
+          group_name: data-platform-admins
+
+
+    ascot_bronze_incremental:
+
+      permissions:
+
+        - level: CAN_VIEW
+          group_name: data-engineers
+
+        - level: CAN_MANAGE_RUN
+          group_name: data-operations
+
+        - level: CAN_MANAGE
+          group_name: data-platform-admins
+
+
+    ascot_bronze_full_reload:
+
+      permissions:
+
+        - level: CAN_VIEW
+          group_name: data-engineers
+
+        - level: CAN_MANAGE_RUN
+          group_name: data-operations
+
+        - level: CAN_MANAGE
+          group_name: data-platform-admins
